@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probabilidad y Estadística - Kit Pro</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent: #06b6d4;
+            --danger: #ef4444;
+            --success: #10b981;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        nav {
+            background: var(--bg-card);
+            padding: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.625rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border-radius: var(--radius);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+
+        nav button:hover {
+            color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        nav button.active {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        /* --- Main Content --- */
+        main {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section {
+            display: none;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+
+        .section.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Forms & Inputs --- */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        button.action-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button.action-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        button.action-btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- Results & Cards --- */
+        .results {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-card span {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* --- Tables --- */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #f8fafc; }
+
+        /* --- Graphics --- */
+        .canvas-container {
+            margin-top: 2rem;
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* --- Utility --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .section { padding: 1.5rem; }
+            header { padding: 1.5rem 1rem; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PyE ToolKit Pro</h1>
+</header>
+
+<nav id="navbar">
+    <button onclick="showSection('desc')" class="active">Descriptiva</button>
+    <button onclick="showSection('freq')">Frecuencias</button>
+    <button onclick="showSection('graphs')">Gráficos</button>
+    <button onclick="showSection('sets')">Conjuntos</button>
+    <button onclick="showSection('prob')">Probabilidad</button>
+    <button onclick="showSection('tree')">Árbol</button>
+    <button onclick="showSection('combo')">Combinatoria</button>
+</nav>
+
+<main>
+    <!-- SECCIÓN: ESTADÍSTICA DESCRIPTIVA -->
+    <div id="desc" class="section active">
+        <h2>📊 Estadística Descriptiva</h2>
+        <p>Analice tendencias centrales y variabilidad de un conjunto de datos.</p>
+        
+        <div class="input-group">
+            <label for="dataInput">Ingreso de Datos (separados por comas)</label>
+            <input type="text" id="dataInput" placeholder="Ej: 12, 45, 67, 23, 12, 89...">
+        </div>
+
+        <div class="button-group">
+            <button class="action-btn" onclick="generateRandomData()">🎲 Generar 20 Aleatorios</button>
+            <button class="action-btn" onclick="calculateStats()">⚡ Calcular Todo</button>
+        </div>
+
+        <div class="results" id="statsResults" style="display:none;">
+            <h3>Resumen Estadístico</h3>
+            <div class="stats-grid">
+                <div class="stat-card"><strong>Media</strong><span id="resMean">-</span></div>
+                <div class="stat-card"><strong>Mediana</strong><span id="resMedian">-</span></div>
+                <div class="stat-card"><strong>Moda</strong><span id="resMode">-</span></div>
+                <div class="stat-card"><strong>Mínimo</strong><span id="resMin">-</span></div>
+                <div class="stat-card"><strong>Máximo</strong><span id="resMax">-</span></div>
+                <div class="stat-card"><strong>Rango</strong><span id="resRange">-</span></div>
+                <div class="stat-card"><strong>N</strong><span id="resCount">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: TABLA DE FRECUENCIAS -->
+    <div id="freq" class="section">
+        <h2>📋 Tabla de Frecuencias</h2>
+        <p>Distribución detallada de los datos actuales.</p>
+        <button class="action-btn" onclick="generateFreqTable()">🔄 Actualizar Tabla</button>
+        
+        <div class="results" id="freqTableContainer" style="display:none;">
+            <div class="table-container">
+                <table id="freqTable">
+                    <thead>
+                        <tr>
+                            <th>Valor (x)</th>
+                            <th>fi</th>
+                            <th>fr</th>
+                            <th>Fi</th>
+                            <th>Fr</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: GRÁFICOS -->
+    <div id="graphs" class="section">
+        <h2>📈 Visualización de Datos</h2>
+        <p>Gráficos generados dinámicamente mediante Canvas.</p>
+        <div class="button-group">
+            <button class="action-btn" onclick="drawHistogram()">📊 Histograma</button>
+            <button class="action-btn" onclick="drawPolygon()">📉 Polígono</button>
+            <button class="action-btn" onclick="drawOgive()">⤴️ Ojiva</button>
+            <button class="action-btn" onclick="drawPareto()">📏 Pareto</button>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="mainCanvas" width="800" height="400"></canvas>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: CONJUNTOS -->
+    <div id="sets" class="section">
+        <h2>📐 Operaciones de Conjuntos</h2>
+        <p>Realice uniones, intersecciones y complementos.</p>
+        
+        <div class="input-group">
+            <label>Universo (U)</label>
+            <input type="text" id="setU" placeholder="1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+        </div>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>Conjunto A</label>
+                <input type="text" id="setA" placeholder="1, 2, 3">
+            </div>
+            <div class="input-group">
+                <label>Conjunto B</label>
+                <input type="text" id="setB" placeholder="3, 4, 5">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="action-btn" onclick="calcSetOp('union')">A ∪ B</button>
+            <button class="action-btn" onclick="calcSetOp('intersection')">A ∩ B</button>
+            <button class="action-btn" onclick="calcSetOp('diffAB')">A - B</button>
+            <button class="action-btn" onclick="calcSetOp('diffBA')">B - A</button>
+            <button class="action-btn" onclick="calcSetOp('compA')">A'</button>
+        </div>
+
+        <div class="results">
+            <strong>Resultado:</strong> <span id="setResult" style="color:var(--primary); font-weight:700;">-</span>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: PROBABILIDAD SIMPLE -->
+    <div id="prob" class="section">
+        <h2>🎲 Probabilidad Clásica</h2>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>Casos Favorables (n)</label>
+                <input type="number" id="probFav" value="0">
+            </div>
+            <div class="input-group">
+                <label>Casos Posibles (N)</label>
+                <input type="number" id="probTotal" value="1">
+            </div>
+        </div>
+        <button class="action-btn" onclick="calcProbSimple()">🎯 Calcular Probabilidad</button>
+
+        <div class="results stats-grid">
+            <div class="stat-card"><strong>Decimal</strong><span id="probDec">-</span></div>
+            <div class="stat-card"><strong>Porcentaje</strong><span id="probPerc">-</span></div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: ÁRBOL -->
+    <div id="tree" class="section">
+        <h2>🌳 Regla Multiplicativa</h2>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>P(A)</label>
+                <input type="number" step="0.01" id="probA" value="0.5">
+            </div>
+            <div class="input-group">
+                <label>P(B | A)</label>
+                <input type="number" step="0.01" id="probBA" value="0.5">
+            </div>
+        </div>
+        <button class="action-btn" onclick="calcTree()">🌿 Generar Árbol</button>
+
+        <div class="results">
+            <p><strong>P(A ∩ B) =</strong> <span id="resTree" style="color:var(--success); font-weight:700;">-</span></p>
+        </div>
+        <div class="canvas-container">
+            <canvas id="treeCanvas" width="600" height="300"></canvas>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: COMBINATORIA -->
+    <div id="combo" class="section">
+        <h2>🔢 Combinatoria</h2>
+        <div class="grid-2">
+            <div class="input-group">
+                <label>n (Total)</label>
+                <input type="number" id="comboN" value="10">
+            </div>
+            <div class="input-group">
+                <label>r (Selección)</label>
+                <input type="number" id="comboR" value="3">
+            </div>
+        </div>
+        <button class="action-btn" onclick="calcCombinatorics()">🧮 Calcular nPr y nCr</button>
+
+        <div class="results stats-grid">
+            <div class="stat-card"><strong>Permutación (nPr)</strong><span id="resNpr">-</span></div>
+            <div class="stat-card"><strong>Combinación (nCr)</strong><span id="resNcr">-</span></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 PyE ToolKit Pro - Desarrollado para Expertos</p>
+</footer>
+
+<script>
+    // --- LÓGICA DE NAVEGACIÓN ---
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+
+        const section = document.getElementById(id);
+        section.classList.add('active');
+        
+        const btn = Array.from(document.querySelectorAll('nav button'))
+                        .find(b => b.getAttribute('onclick').includes(`'${id}'`));
+        if(btn) btn.classList.add('active');
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- ESTADÍSTICA DESCRIPTIVA ---
+    let currentData = [];
+
+    function generateRandomData() {
+        const arr = Array.from({length: 20}, () => Math.floor(Math.random() * 100) + 1);
+        document.getElementById('dataInput').value = arr.join(', ');
+        calculateStats();
+    }
+
+    function parseData() {
+        const val = document.getElementById('dataInput').value;
+        return val.split(',').map(x => parseFloat(x.trim())).filter(x => !isNaN(x)).sort((a, b) => a - b);
+    }
+
+    function calculateStats() {
+        currentData = parseData();
+        if (currentData.length === 0) return alert("Ingrese datos válidos.");
+
+        const sum = currentData.reduce((a, b) => a + b, 0);
+        const mean = sum / currentData.length;
+
+        const mid = Math.floor(currentData.length / 2);
+        const median = currentData.length % 2 !== 0 ? currentData[mid] : (currentData[mid - 1] + currentData[mid]) / 2;
+
+        const counts = {};
+        currentData.forEach(x => counts[x] = (counts[x] || 0) + 1);
+        let maxFreq = 0;
+        let modes = [];
+        for (const num in counts) {
+            if (counts[num] > maxFreq) { maxFreq = counts[num]; modes = [num]; }
+            else if (counts[num] === maxFreq) { modes.push(num); }
+        }
+
+        const min = currentData[0];
+        const max = currentData[currentData.length - 1];
+
+        document.getElementById('statsResults').style.display = 'block';
+        document.getElementById('resMean').textContent = mean.toFixed(2);
+        document.getElementById('resMedian').textContent = median;
+        document.getElementById('resMode').textContent = modes.length === currentData.length ? "Ø" : modes.join(', ');
+        document.getElementById('resMin').textContent = min;
+        document.getElementById('resMax').textContent = max;
+        document.getElementById('resRange').textContent = max - min;
+        document.getElementById('resCount').textContent = currentData.length;
+    }
+
+    // --- TABLA DE FRECUENCIAS ---
+    function generateFreqTable() {
+        currentData = parseData();
+        if (currentData.length === 0) return alert("Sin datos.");
+
+        const counts = {};
+        currentData.forEach(x => counts[x] = (counts[x] || 0) + 1);
+        const uniqueValues = Object.keys(counts).map(Number).sort((a,b) => a-b);
+        const total = currentData.length;
+        
+        let Fi = 0, Fr = 0;
+        const tbody = document.querySelector('#freqTable tbody');
+        tbody.innerHTML = '';
+
+        uniqueValues.forEach(val => {
+            const fi = counts[val];
+            const fr = fi / total;
+            Fi += fi; Fr += fr;
+            tbody.innerHTML += `<tr>
+                <td>${val}</td><td>${fi}</td><td>${fr.toFixed(4)}</td>
+                <td>${Fi}</td><td>${Fr.toFixed(4)}</td>
+            </tr>`;
+        });
+        document.getElementById('freqTableContainer').style.display = 'block';
+    }
+
+    // --- GRÁFICOS (CANVAS) ---
+    function setupCanvas(id) {
+        const c = document.getElementById(id);
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        return { c, ctx, p: 60 };
+    }
+
+    function getFreqInfo() {
+        currentData = parseData();
+        if (currentData.length === 0) return null;
+        const counts = {};
+        currentData.forEach(x => counts[x] = (counts[x] || 0) + 1);
+        return { 
+            vals: Object.keys(counts).map(Number).sort((a,b) => a-b),
+            counts, total: currentData.length 
+        };
+    }
+
+    function drawHistogram() {
+        const info = getFreqInfo(); if(!info) return;
+        const {ctx, c, p} = setupCanvas('mainCanvas');
+        const maxF = Math.max(...Object.values(info.counts));
+        const bW = (c.width - 2*p) / info.vals.length;
+        const sY = (c.height - 2*p) / maxF;
+
+        info.vals.forEach((v, i) => {
+            const h = info.counts[v] * sY;
+            const x = p + i * bW;
+            ctx.fillStyle = '#4f46e5';
+            ctx.fillRect(x, c.height - p - h, bW - 4, h);
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '10px sans-serif';
+            ctx.fillText(v, x + bW/4, c.height - p + 15);
+        });
+    }
+
+    function drawPolygon() {
+        const info = getFreqInfo(); if(!info) return;
+        const {ctx, c, p} = setupCanvas('mainCanvas');
+        const maxF = Math.max(...Object.values(info.counts));
+        const sX = (c.width - 2*p) / info.vals.length;
+        const sY = (c.height - 2*p) / maxF;
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        info.vals.forEach((v, i) => {
+            const x = p + i * sX + sX/2;
+            const y = c.height - p - (info.counts[v] * sY);
+            if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            ctx.arc(x, y, 3, 0, Math.PI*2);
+        });
+        ctx.stroke();
+    }
+
+    function drawOgive() {
+        const info = getFreqInfo(); if(!info) return;
+        const {ctx, c, p} = setupCanvas('mainCanvas');
+        const sX = (c.width - 2*p) / info.vals.length;
+        const sY = (c.height - 2*p) / info.total;
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 3;
+        let acc = 0;
+        ctx.moveTo(p, c.height - p);
+        info.vals.forEach((v, i) => {
+            acc += info.counts[v];
+            const x = p + i * sX + sX/2;
+            const y = c.height - p - (acc * sY);
+            ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+    }
+
+    function drawPareto() {
+        const info = getFreqInfo(); if(!info) return;
+        const {ctx, c, p} = setupCanvas('mainCanvas');
+        const sorted = [...info.vals].sort((a,b) => info.counts[b] - info.counts[a]);
+        const maxF = info.counts[sorted[0]];
+        const bW = (c.width - 2*p) / sorted.length;
+
+        let acc = 0;
+        ctx.beginPath();
+        ctx.strokeStyle = '#f59e0b';
+        sorted.forEach((v, i) => {
+            const fi = info.counts[v];
+            acc += fi;
+            const bH = (fi / maxF) * (c.height - 2*p);
+            const x = p + i * bW;
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillRect(x, c.height - p - bH, bW - 5, bH);
+            
+            const lY = c.height - p - ((acc / info.total) * (c.height - 2*p));
+            if(i === 0) ctx.moveTo(x + bW/2, lY); else ctx.lineTo(x + bW/2, lY);
+        });
+        ctx.stroke();
+    }
+
+    // --- CONJUNTOS ---
+    function parseSet(id) {
+        const val = document.getElementById(id).value;
+        return new Set(val ? val.split(',').map(s => s.trim()) : []);
+    }
+
+    function calcSetOp(op) {
+        const U = parseSet('setU'), A = parseSet('setA'), B = parseSet('setB');
+        let res;
+        if(op === 'union') res = new Set([...A, ...B]);
+        else if(op === 'intersection') res = new Set([...A].filter(x => B.has(x)));
+        else if(op === 'diffAB') res = new Set([...A].filter(x => !B.has(x)));
+        else if(op === 'diffBA') res = new Set([...B].filter(x => !A.has(x)));
+        else if(op === 'compA') res = new Set([...U].filter(x => !A.has(x)));
+
+        document.getElementById('setResult').textContent = `{ ${Array.from(res).join(', ')} }`;
+    }
+
+    // --- PROBABILIDAD SIMPLE ---
+    function calcProbSimple() {
+        const f = parseFloat(document.getElementById('probFav').value);
+        const n = parseFloat(document.getElementById('probTotal').value);
+        if(n === 0) return alert("N no puede ser 0");
+        const p = f / n;
+        document.getElementById('probDec').textContent = p.toFixed(4);
+        document.getElementById('probPerc').textContent = (p * 100).toFixed(2) + "%";
+    }
+
+    // --- ÁRBOL ---
+    function calcTree() {
+        const pA = parseFloat(document.getElementById('probA').value);
+        const pBA = parseFloat(document.getElementById('probBA').value);
+        const res = pA * pBA;
+        document.getElementById('resTree').textContent = res.toFixed(4);
+
+        const {ctx, c} = setupCanvas('treeCanvas');
+        ctx.lineWidth = 2;
+        ctx.font = '12px sans-serif';
+
+        const drawBranch = (x1, y1, x2, y2, txt) => {
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+            ctx.fillText(txt, (x1+x2)/2 - 20, (y1+y2)/2 - 5);
+        };
+
+        drawBranch(50, 150, 200, 80, `A (${pA})`);
+        drawBranch(50, 150, 200, 220, `A' (${(1-pA).toFixed(2)})`);
+        drawBranch(200, 80, 400, 40, `B|A (${pBA})`);
+        drawBranch(200, 80, 400, 120, `B'|A (${(1-pBA).toFixed(2)})`);
+        
+        ctx.fillStyle = '#4f46e5';
+        ctx.fillText(`P(A∩B) = ${res.toFixed(4)}`, 410, 45);
+    }
+
+    // --- COMBINATORIA ---
+    const fact = n => (n <= 1) ? 1 : n * fact(n - 1);
+    function calcCombinatorics() {
+        const n = parseInt(document.getElementById('comboN').value);
+        const r = parseInt(document.getElementById('comboR').value);
+        if(r > n) return alert("r no puede ser mayor que n");
+
+        const nPr = fact(n) / fact(n - r);
+        const nCr = nPr / fact(r);
+        document.getElementById('resNpr').textContent = Math.round(nPr).toLocaleString();
+        document.getElementById('resNcr').textContent = Math.round(nCr).toLocaleString();
+    }
+</script>
+
+</body>
+</html>
